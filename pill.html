@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StratusNote</title>
+  </head>
+  <body>
+    <div class="pill" id="pill" data-status="idle">
+      <span class="pulse" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="copy">
+        <strong id="pill-label">Listening</strong>
+        <span id="pill-hint">Release to insert</span>
+      </span>
+      <span class="time" id="pill-time">0:00</span>
+      <kbd>Esc</kbd>
+    </div>
+    <script type="module" src="/src/pill/pill.ts"></script>
+  </body>
+</html>

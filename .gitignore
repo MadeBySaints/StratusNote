@@ -1,0 +1,19 @@
+node_modules/
+dist/
+dist-ssr/
+release/
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# lore:start
+/.lore/
+.claude/settings.local.json
+/.agents/mcp.json
+# lore:end

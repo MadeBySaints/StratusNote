@@ -1,0 +1,181 @@
+/* The floating recording pill. Deliberately tiny and self-contained: this
+   window is transparent, topmost and never focusable. */
+
+:root {
+  --gold: #f2c35b;
+  --violet: #c69bff;
+  --good: #5be38c;
+  --danger: #ff7a8a;
+  --warn: #ffc46b;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 292px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  color: #ece6f7;
+  background: rgba(19, 15, 28, 0.96);
+  border: 1px solid #463e63;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), inset 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.pill[data-status="recording"] {
+  border-color: rgba(242, 195, 91, 0.7);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(242, 195, 91, 0.18),
+    inset 0 1px rgba(255, 255, 255, 0.07);
+}
+
+.pill[data-status="transcribing"] {
+  border-color: rgba(198, 155, 255, 0.7);
+}
+
+.pill[data-status="ok"] {
+  border-color: rgba(91, 227, 140, 0.55);
+}
+
+.pill[data-status="warn"] {
+  border-color: rgba(255, 196, 107, 0.6);
+}
+
+.pill[data-status="error"] {
+  border-color: rgba(255, 122, 138, 0.65);
+}
+
+.pulse {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.pulse i {
+  display: block;
+  width: 3px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--gold);
+  opacity: 0.85;
+}
+
+.pill[data-status="recording"] .pulse i {
+  animation: pill-wave 900ms ease-in-out infinite alternate;
+}
+
+.pill[data-status="recording"] .pulse i:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.pill[data-status="recording"] .pulse i:nth-child(3) {
+  animation-delay: 280ms;
+}
+
+.pill[data-status="transcribing"] .pulse i {
+  background: var(--violet);
+  animation: pill-wave 700ms ease-in-out infinite alternate;
+}
+
+.pill[data-status="transcribing"] .pulse i:nth-child(2) {
+  animation-delay: 110ms;
+}
+
+.pill[data-status="transcribing"] .pulse i:nth-child(3) {
+  animation-delay: 220ms;
+}
+
+.pill[data-status="ok"] .pulse i {
+  background: var(--good);
+  animation: none;
+  height: 12px;
+}
+
+.pill[data-status="warn"] .pulse i {
+  background: var(--warn);
+  animation: none;
+  height: 10px;
+}
+
+.pill[data-status="error"] .pulse i {
+  background: var(--danger);
+  animation: none;
+  height: 10px;
+}
+
+@keyframes pill-wave {
+  from {
+    height: 5px;
+    opacity: 0.5;
+  }
+  to {
+    height: 18px;
+    opacity: 1;
+  }
+}
+
+.copy {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.copy strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copy span {
+  font-size: 10.5px;
+  color: #a49cbd;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.time {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+  flex: none;
+}
+
+.time[hidden] {
+  display: none;
+}
+
+kbd {
+  font-family: inherit;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #a49cbd;
+  border: 1px solid #463e63;
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 1px 4px;
+  flex: none;
+}
