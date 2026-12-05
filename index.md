@@ -80,8 +80,8 @@ StratusNote/
       └─ settings.css         settings-only styles
 ```
 
-Not present: unit tests, CI, linter config, license file, backend, database, env files, secrets. Verification is
-`typecheck`, `build`, `desktop:smoke`, `dictation:smoke` and targeted manual checks.
+Not present: unit tests, linter config, license file, backend, database, env files, secrets. Verification is
+`typecheck`, `build`, `desktop:smoke`, `dictation:smoke`, the GitHub Actions build and targeted manual checks.
 
 ## Entry points and configuration
 
@@ -97,6 +97,7 @@ Not present: unit tests, CI, linter config, license file, backend, database, env
 | `tsconfig.json` | TypeScript | `strict`, `noUnusedLocals`, `noUnusedParameters`, `noEmit`. |
 | `package.json` | Scripts + packaging | `main: electron/main.cjs`; electron-builder config under `build`. |
 | `installer/stratusnote.iss` | Optional installer | Consumes `release/win-unpacked`; Start Menu/desktop/startup shortcuts. |
+| `.github/workflows/build.yml` | GitHub Actions | `windows-latest` typecheck + portable build on pushes/PRs; `v*` tags attach the exe to a release. |
 
 ## Components (`src/components/`)
 
@@ -262,6 +263,7 @@ Not present: unit tests, CI, linter config, license file, backend, database, env
 | `release/win-unpacked/` | electron-builder | Packaged runtime + `resources/app.asar` (dist + electron + package.json) |
 | `release/StratusNote-0.2.0-portable.exe` | `npm run desktop:build` | Portable app |
 | `release/StratusNote-0.2.0-setup.exe` | Inno Setup | Optional installer |
+| `StratusNote-windows-x64` | GitHub Actions | Portable exe artifact for each push/PR; copied to a release on `v*` tags |
 
 ## Feature → code path
 

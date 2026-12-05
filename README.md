@@ -1,5 +1,7 @@
 # StratusNote
 
+[![Build](https://github.com/MadeBySaints/StratusNote/actions/workflows/build.yml/badge.svg)](https://github.com/MadeBySaints/StratusNote/actions/workflows/build.yml)
+
 A free dictation and notetaker desktop app for Windows, styled after [BoardHydra](https://boardhydra.com). Hold a
 shortcut in any app, speak, and the cleaned text lands at your caret. The workspace keeps notes, meeting notes,
 summaries and action items. No account, no subscription, no telemetry.
@@ -50,6 +52,9 @@ npm run desktop:build
 
 The portable executable is written to `release/StratusNote-0.2.0-portable.exe`. It needs no installer: double-click to
 run; notes, settings and models live in `%APPDATA%\StratusNote`.
+
+GitHub Actions builds the same portable exe on every push and pull request (artifact `StratusNote-windows-x64`); pushing
+a `v*` tag also attaches it to a GitHub Release.
 
 Optional installer (Start Menu entry, uninstaller, optional startup shortcut). It installs per-user, so there is no
 administrator prompt:

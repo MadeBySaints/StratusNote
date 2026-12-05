@@ -481,6 +481,11 @@ actions). `llmStatus`/`llmEdit` return only a provider label and text — never 
 - Renderer libraries must be `devDependencies`; otherwise electron-builder copies `node_modules` (625 MB unpacked,
   138 MB exe in the earlier misconfiguration).
 - `release/` and `dist/` are git-ignored.
+- CI: `.github/workflows/build.yml` runs on `windows-latest` for pushes to `main`, pull requests and `workflow_dispatch`:
+  `npm ci`, `npm run typecheck`, `npm run desktop:build`, then uploads `release/*-portable.exe` as the
+  `StratusNote-windows-x64` artifact (14 days). A `v*` tag additionally runs a `ubuntu-latest` release job that downloads
+  the artifact and creates the GitHub Release with the exe attached. The workflow has read-only `GITHUB_TOKEN` in the
+  build job and `contents: write` only in the tag-gated release job; it needs no secrets.
 
 ### Dev runner (`scripts/desktop-dev.mjs`)
 
@@ -1014,6 +1019,12 @@ Runs the daemon from inside the asar, including the copy of the helper scripts t
 
 ## 20. Changelog
 
+- **2026-12-05 (public repo + CI)** — Published the repository at `MadeBySaints/StratusNote` after a credential audit of
+  the tracked tree: no key-like strings, `.env`/key files, encrypted `safe:` values, or private registry URLs; lockfile
+  hosts are public npm/GitHub/funding domains, and the icon binaries carry no paths or secrets. Removed the local
+  Windows paths from the generated Lore section, widened `.gitignore` for signing material and copied `config.json`/
+  `history.json`, and added `.github/workflows/build.yml` to typecheck and build the portable exe on Windows, uploading
+  the artifact and attaching it to `v*` tag releases.
 - **2026-12-05 (0.2.0)** — Version 0.2.0. Dictation insertion was confirmed working in Freebuff and other Chromium
   fields after the `INPUT` sizing fix; a failed insert now logs its mode, Windows error and raw helper output under the
   `insert` scope in `main.log`. The build is `release/StratusNote-0.2.0-portable.exe`, and the installed per-user copy

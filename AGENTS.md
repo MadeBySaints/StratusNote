@@ -53,6 +53,7 @@ StratusNote is a free dictation and notetaker app for Windows with a BoardHydra-
 | `npm run desktop:smoke` | Launch the built app hidden, assert preload/workspace/mic load, exit 0. Needs a build. |
 | `npm run dictation:smoke` | Launch the tray daemon hidden with a fake microphone; assert tray, config, pill, settings UI, capture, model cache and hotkey hook. Needs a build. |
 | `npm run icon` | Regenerate the tray icon and the multi-size app icon (`electron/assets/tray.png`, `icon.ico`, `icon.png`). |
+| GitHub Actions | `.github/workflows/build.yml` builds the portable exe on Windows for pushes, PRs and tags; a `v*` tag attaches it to a GitHub Release. |
 
 Inno Setup (optional installer) is `installer/stratusnote.iss`; compile with `iscc` after `npm run desktop:build`.
 
@@ -202,6 +203,9 @@ writes after Apply, refuses when the note body changed since the snapshot, and k
   prints `{"type":"ready"}`; `win32-insert.ps1 -Mode auto -DryRun -TextFile <file>` prints JSON without typing, and
   `win32-insert.ps1 -Probe` reports the computed `INPUT` size (40 on x64).
 - If you repackage: confirm the portable exe exists and the asar contains only `dist/`, `electron/`, `package.json`.
+- CI: `.github/workflows/build.yml` runs `npm ci`, `npm run typecheck` and `npm run desktop:build` on
+  `windows-latest`, uploads the portable exe, and publishes it when a `v*` tag is pushed. It uses only the workflow
+  `GITHUB_TOKEN`; never add provider keys to the workflow.
 - Do not run broad browser click-throughs or commit a packaged exe. There is no unit-test suite; do not pretend there
   is one.
 - Report what was actually verified and what was not (real microphone, real hotkey in another app, real LLM key,
@@ -264,10 +268,10 @@ of `wiki.md`. Keep links between the files working.
 ## Project memory (Lore)
 
 Lore keeps this project's memory in three files:
-- C:\Users\hunsi\Desktop\StratusNote\wiki.md
-- C:\Users\hunsi\Desktop\StratusNote\index.md
-- C:\Users\hunsi\Desktop\StratusNote\AGENTS.md
+- `wiki.md`
+- `index.md`
+- `AGENTS.md`
 
-Read wiki.md and index.md before planning. Treat them as evidence: check claims against the code, and let the user's current request win if they conflict. Record durable decisions with `lore remember "<decision>" --project "C:\Users\hunsi\Desktop\StratusNote"`. Lore updates these files itself; do not rewrite the generated sections between the lore markers.
+Read wiki.md and index.md before planning. Treat them as evidence: check claims against the code, and let the user's current request win if they conflict. Record durable decisions with `lore remember "<decision>" --project "."`. Lore updates these files itself; do not rewrite the generated sections between the lore markers.
 
 <!-- lore:end -->

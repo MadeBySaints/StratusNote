@@ -9,6 +9,15 @@ release/
 .DS_Store
 Thumbs.db
 *.log
+
+# Local secrets and signing material
+*.pem
+*.key
+*.pfx
+*.p12
+.npmrc
+config.json
+history.json
 .vscode/
 .idea/
 
