@@ -3,7 +3,7 @@
 Deep notes on how the app behaves, where data lives, and what to check after a change. Read
 [`AGENTS.md`](./AGENTS.md) for rules/commands and [`index.md`](./index.md) for the path map first.
 
-Last updated: **2026-12-06** · App version: **0.2.0** · Electron **45.5.0** · electron-builder **26.18.0**
+Last updated: **2026-12-06** · App version: **1.0.0** · Electron **45.5.0** · electron-builder **26.18.0**
 
 ## 1. Product shape
 
@@ -467,11 +467,11 @@ actions). `llmStatus`/`llmEdit` return only a provider label and text — never 
 }
 ```
 
-- Portable artifact: `release/StratusNote-0.2.0-portable.exe`, ~106 MB.
+- Portable artifact: `release/StratusNote-1.0.0-portable.exe`, ~106 MB.
 - Unpacked runtime: `release/win-unpacked/` (~359 MB); asar contains only `dist/`, `electron/`, `package.json` —
   including the four HTML pages, `electron/assets/tray.png` and both `.ps1` helpers (copied out at runtime).
 - Optional installer: `installer/stratusnote.iss` consumes `release/win-unpacked` and produces
-  `release/StratusNote-0.2.0-setup.exe`, with Start Menu, desktop and optional startup shortcuts. It installs per-user
+  `release/StratusNote-1.0.0-setup.exe`, with Start Menu, desktop and optional startup shortcuts. It installs per-user
   into `{localappdata}\Programs\StratusNote` with `PrivilegesRequired=lowest`, so no administrator prompt (and no UAC
   failure for a standard account).
 - App icon: `electron/assets/icon.ico` (violet rounded square, gold microphone, sizes 16–256) wired through
@@ -1021,6 +1021,14 @@ Runs the daemon from inside the asar, including the copy of the helper scripts t
 
 ## 20. Changelog
 
+- **2026-12-06 (1.0.0)** — Version 1.0.0, the first stable release. No feature or schema changes: `config.json` stays at version 2,
+  notes stay at `stratusnote.v1`/`stratusnote.history.v1`, and the artifact is
+  `release/StratusNote-1.0.0-portable.exe`. The release audit found no tracked secrets, no production dependency
+  advisories (`npm audit --omit=dev`: 0) and no renderer injection paths; the 19 `npm audit` advisories are all in the
+  build toolchain (`tar` via electron-builder, `vite`, `@xenova/transformers` transitives), which never ships in the
+  asar, and had no non-breaking fix at the time. `release-notes/v1.0.0.md` is the tag body, and the optional Inno
+  Setup script now matches the app version.
+
 - **2026-12-06 (release notes and screenshots)** — The v0.2.0 body moved from GitHub's auto-generated "Full
   Changelog" link into `release-notes/v0.2.0.md`, and the tag-gated release job now checks out the repo and passes
   `release-notes/${GITHUB_REF_NAME}.md` to `gh release create --notes-file` when it exists, falling back to
@@ -1125,5 +1133,5 @@ _Lore maintains this section. Anything outside the lore markers is left alone._
 
 _1 chat(s) ran in Freebuff Cloud and have no local transcript, so they cannot be captured here. Use a local/BYOK model for chats Lore should keep._
 
-_0 sessions · 0 notes · full digests in `.lore/journal.md`_
+_0 sessions · 0 notes · digests searchable; `.lore/journal.md` is a rendered view_
 <!-- lore:end -->

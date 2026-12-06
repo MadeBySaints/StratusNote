@@ -3,7 +3,7 @@
 This is the first file to read in a new session. Read it top to bottom, then open
 [`index.md`](./index.md) for the file/data map and [`wiki.md`](./wiki.md) for the engineering details.
 
-Last updated: **2026-12-06** · App version: **0.2.0**
+Last updated: **2026-12-06** · App version: **1.0.0**
 
 ## What this project is
 
@@ -275,7 +275,7 @@ Lore keeps this project's memory in these files:
 - index.md — the code map
 - AGENTS.md — your project instructions
 
-Read the first two before planning; they are kept short. The full session history is in .lore/journal.md. Use `lore context --recent` to resume work and `lore search "<topic>"` to find a past decision.
+Read the first two before planning; they are kept short. Stored session digests are searched by `lore search "<topic>"`; `.lore/journal.md` is a local rendered view that retention may cap. Use `lore context --recent` to resume work.
 
 Treat the memory as evidence: check claims against the code, and let the user's current request win if they conflict. Lore updates these files itself; do not rewrite the generated sections between the lore markers.
 

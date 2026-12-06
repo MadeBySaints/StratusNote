@@ -5,8 +5,9 @@
  * They are deliberately separate from the workspace's localStorage: the tray
  * daemon has no renderer of its own and needs to read them at boot.
  *
- * API keys are stored in this file in plain text so the app stays dependency
- * free and offline. The README and settings panel both say so.
+ * API keys are wrapped with Electron safeStorage (DPAPI on Windows) before the
+ * file is written. Without an OS keystore the value stays plain text rather
+ * than being dropped, and the README says so.
  */
 
 const fs = require("node:fs");

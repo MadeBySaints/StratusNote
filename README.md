@@ -66,7 +66,7 @@ npm run desktop:tray   # same, but starts in the tray with no window
 npm run desktop:build
 ```
 
-The portable executable is written to `release/StratusNote-0.2.0-portable.exe`. It needs no installer: double-click to
+The portable executable is written to `release/StratusNote-1.0.0-portable.exe`. It needs no installer: double-click to
 run; notes, settings and models live in `%APPDATA%\StratusNote`.
 
 GitHub Actions builds the same portable exe on every push and pull request (artifact `StratusNote-windows-x64`); pushing
@@ -80,7 +80,7 @@ administrator prompt:
 npm run desktop:build
 # Inno Setup 6 (free, jrsoftware.org):
 iscc installer\stratusnote.iss
-# → release\StratusNote-0.2.0-setup.exe
+# → release\StratusNote-1.0.0-setup.exe
 ```
 
 ## System-wide dictation

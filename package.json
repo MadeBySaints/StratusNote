@@ -1,7 +1,7 @@
 {
   "name": "stratusnote",
   "private": true,
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "Free desktop dictation and notetaker, with on-device Whisper transcription.",
   "author": "Chris Hunsinger",
   "type": "module",
