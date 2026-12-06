@@ -3,7 +3,7 @@
 Deep notes on how the app behaves, where data lives, and what to check after a change. Read
 [`AGENTS.md`](./AGENTS.md) for rules/commands and [`index.md`](./index.md) for the path map first.
 
-Last updated: **2026-12-05** · App version: **0.2.0** · Electron **45.5.0** · electron-builder **26.18.0**
+Last updated: **2026-12-06** · App version: **0.2.0** · Electron **45.5.0** · electron-builder **26.18.0**
 
 ## 1. Product shape
 
@@ -484,8 +484,10 @@ actions). `llmStatus`/`llmEdit` return only a provider label and text — never 
 - CI: `.github/workflows/build.yml` runs on `windows-latest` for pushes to `main`, pull requests and `workflow_dispatch`:
   `npm ci`, `npm run typecheck`, `npm run desktop:build`, then uploads `release/*-portable.exe` as the
   `StratusNote-windows-x64` artifact (14 days). A `v*` tag additionally runs a `ubuntu-latest` release job that downloads
-  the artifact and creates the GitHub Release with the exe attached. The workflow has read-only `GITHUB_TOKEN` in the
-  build job and `contents: write` only in the tag-gated release job; it needs no secrets.
+  the artifact and creates the GitHub Release with the exe attached. That job checks out the repo first and uses
+  `release-notes/<tag>.md` as the release body when the file exists, falling back to `--generate-notes` for tags with no
+  notes file. The workflow has read-only `GITHUB_TOKEN` in the build job and `contents: write` only in the tag-gated
+  release job; it needs no secrets.
 
 ### Dev runner (`scripts/desktop-dev.mjs`)
 
@@ -1019,6 +1021,13 @@ Runs the daemon from inside the asar, including the copy of the helper scripts t
 
 ## 20. Changelog
 
+- **2026-12-06 (release notes and screenshots)** — The v0.2.0 body moved from GitHub's auto-generated "Full
+  Changelog" link into `release-notes/v0.2.0.md`, and the tag-gated release job now checks out the repo and passes
+  `release-notes/${GITHUB_REF_NAME}.md` to `gh release create --notes-file` when it exists, falling back to
+  `--generate-notes` for a tag without a notes file. `README.md` gained screenshots in `docs/screenshots/` captured
+  from the packaged app over the DevTools protocol: the workspace with the tools panel, a staged Tidy-draft diff, the
+  settings modal and the landing page.
+
 - **2026-12-05 (public repo + CI)** — Published the repository at `MadeBySaints/StratusNote` after a credential audit of
   the tracked tree: no key-like strings, `.env`/key files, encrypted `safe:` values, or private registry URLs; lockfile
   hosts are public npm/GitHub/funding domains, and the icon binaries carry no paths or secrets. Removed the local
@@ -1103,14 +1112,18 @@ Runs the daemon from inside the asar, including the copy of the helper scripts t
   copy, relative asset base, portable build at `release/StratusNote-0.1.0-portable.exe`.
 
 <!-- lore:start -->
+<!-- lore:managed -->
 _Lore maintains this section. Anything outside the lore markers is left alone._
 
 ## Decisions and notes
 
 - Nothing recorded yet. Add one with `lore remember "<decision>"`, or let an agent call `lore_remember`.
 
-## Sessions
+## Recent sessions
 
-- No captured sessions yet. Lore reads Claude Code, Codex and Freebuff CLI transcripts for this folder.
-_0 sessions · 0 notes_
+- No captured sessions yet. Lore reads Claude Code, Codex, Freebuff CLI, Freebuff Desktop, Aider and Gemini CLI transcripts for this folder.
+
+_1 chat(s) ran in Freebuff Cloud and have no local transcript, so they cannot be captured here. Use a local/BYOK model for chats Lore should keep._
+
+_0 sessions · 0 notes · full digests in `.lore/journal.md`_
 <!-- lore:end -->

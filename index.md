@@ -3,7 +3,7 @@
 A map of every source file, its job, and where runtime data actually lives. Read
 [`AGENTS.md`](./AGENTS.md) first for rules and commands, and [`wiki.md`](./wiki.md) for behavior and gotchas.
 
-Last updated: **2026-12-05** · App version: **0.2.0**
+Last updated: **2026-12-06** · App version: **0.2.0**
 
 ## Read order for a new session
 
@@ -28,6 +28,10 @@ StratusNote/
 ├─ tsconfig.json              strict TS config (src + vite.config.ts)
 ├─ vite.config.ts             React plugin, base "./", four HTML inputs, 127.0.0.1:5173
 ├─ .gitignore                 ignores node_modules/, dist/, release/, env, logs
+├─ release-notes/             one markdown file per tag, used as the GitHub Release body
+│  └─ v0.2.0.md               notes for the v0.2.0 tag
+├─ docs/
+│  └─ screenshots/            README screenshots (workspace, diff, settings, landing)
 ├─ public/
 │  └─ favicon.svg             only public asset
 ├─ installer/
@@ -97,7 +101,7 @@ Not present: unit tests, linter config, license file, backend, database, env fil
 | `tsconfig.json` | TypeScript | `strict`, `noUnusedLocals`, `noUnusedParameters`, `noEmit`. |
 | `package.json` | Scripts + packaging | `main: electron/main.cjs`; electron-builder config under `build`. |
 | `installer/stratusnote.iss` | Optional installer | Consumes `release/win-unpacked`; Start Menu/desktop/startup shortcuts. |
-| `.github/workflows/build.yml` | GitHub Actions | `windows-latest` typecheck + portable build on pushes/PRs; `v*` tags attach the exe to a release. |
+| `.github/workflows/build.yml` | GitHub Actions | `windows-latest` typecheck + portable build on pushes/PRs; `v*` tags attach the exe to a release whose body is `release-notes/<tag>.md` (generated notes when missing). |
 
 ## Components (`src/components/`)
 
@@ -264,6 +268,7 @@ Not present: unit tests, linter config, license file, backend, database, env fil
 | `release/StratusNote-0.2.0-portable.exe` | `npm run desktop:build` | Portable app |
 | `release/StratusNote-0.2.0-setup.exe` | Inno Setup | Optional installer |
 | `StratusNote-windows-x64` | GitHub Actions | Portable exe artifact for each push/PR; copied to a release on `v*` tags |
+| `release-notes/v<version>.md` | git (tracked) | Release body for that tag; CI falls back to generated notes when it is absent |
 
 ## Feature → code path
 

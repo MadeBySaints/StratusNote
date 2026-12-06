@@ -3,7 +3,7 @@
 This is the first file to read in a new session. Read it top to bottom, then open
 [`index.md`](./index.md) for the file/data map and [`wiki.md`](./wiki.md) for the engineering details.
 
-Last updated: **2026-12-05** · App version: **0.2.0**
+Last updated: **2026-12-06** · App version: **0.2.0**
 
 ## What this project is
 
@@ -53,7 +53,7 @@ StratusNote is a free dictation and notetaker app for Windows with a BoardHydra-
 | `npm run desktop:smoke` | Launch the built app hidden, assert preload/workspace/mic load, exit 0. Needs a build. |
 | `npm run dictation:smoke` | Launch the tray daemon hidden with a fake microphone; assert tray, config, pill, settings UI, capture, model cache and hotkey hook. Needs a build. |
 | `npm run icon` | Regenerate the tray icon and the multi-size app icon (`electron/assets/tray.png`, `icon.ico`, `icon.png`). |
-| GitHub Actions | `.github/workflows/build.yml` builds the portable exe on Windows for pushes, PRs and tags; a `v*` tag attaches it to a GitHub Release. |
+| GitHub Actions | `.github/workflows/build.yml` builds the portable exe on Windows for pushes, PRs and tags; a `v*` tag attaches it to a GitHub Release, with the body from `release-notes/<tag>.md` when committed (otherwise generated notes). |
 
 Inno Setup (optional installer) is `installer/stratusnote.iss`; compile with `iscc` after `npm run desktop:build`.
 
@@ -204,8 +204,9 @@ writes after Apply, refuses when the note body changed since the snapshot, and k
   `win32-insert.ps1 -Probe` reports the computed `INPUT` size (40 on x64).
 - If you repackage: confirm the portable exe exists and the asar contains only `dist/`, `electron/`, `package.json`.
 - CI: `.github/workflows/build.yml` runs `npm ci`, `npm run typecheck` and `npm run desktop:build` on
-  `windows-latest`, uploads the portable exe, and publishes it when a `v*` tag is pushed. It uses only the workflow
-  `GITHUB_TOKEN`; never add provider keys to the workflow.
+  `windows-latest`, uploads the portable exe, and publishes it when a `v*` tag is pushed. The release job uses
+  `release-notes/<tag>.md` as the body when that file exists and falls back to `--generate-notes` otherwise. It uses
+  only the workflow `GITHUB_TOKEN`; never add provider keys to the workflow.
 - Do not run broad browser click-throughs or commit a packaged exe. There is no unit-test suite; do not pretend there
   is one.
 - Report what was actually verified and what was not (real microphone, real hotkey in another app, real LLM key,
@@ -228,6 +229,7 @@ the project, apply this table:
 | `package.json` scripts, dependencies, build config | all three files' command/build references plus `README.md` |
 | Design tokens, global styles, major UI anatomy | `wiki.md` styling/UI map; `index.md` component notes |
 | Ad copy/link, free-only rules, privacy model | this file's product rules; `wiki.md` invariants |
+| Cut a release (`v*` tag) | `release-notes/v<version>.md` (the GitHub Release body); `README.md` artifact name |
 
 Also update the **"Last updated"** date at the top of all three files and add a dated line to the changelog at the end
 of `wiki.md`. Keep links between the files working.
@@ -265,13 +267,18 @@ of `wiki.md`. Keep links between the files working.
 | Change desktop workflow | `scripts/desktop-dev.mjs`, `desktop-smoke.mjs`, `dictation-smoke.mjs` |
 
 <!-- lore:start -->
+<!-- lore:managed -->
 ## Project memory (Lore)
 
-Lore keeps this project's memory in three files:
-- `wiki.md`
-- `index.md`
-- `AGENTS.md`
+Lore keeps this project's memory in these files:
+- wiki.md — decisions, the latest handoff and the current state
+- index.md — the code map
+- AGENTS.md — your project instructions
 
-Read wiki.md and index.md before planning. Treat them as evidence: check claims against the code, and let the user's current request win if they conflict. Record durable decisions with `lore remember "<decision>" --project "."`. Lore updates these files itself; do not rewrite the generated sections between the lore markers.
+Read the first two before planning; they are kept short. The full session history is in .lore/journal.md. Use `lore context --recent` to resume work and `lore search "<topic>"` to find a past decision.
+
+Treat the memory as evidence: check claims against the code, and let the user's current request win if they conflict. Lore updates these files itself; do not rewrite the generated sections between the lore markers.
+
+Record durable decisions with the `lore_remember` tool, or run `lore remember "<decision>"` from the project root. If `lore` is not on PATH, use the project launcher at `.lore/bin/lore` (Windows: `.lore/bin/lore.cmd`). When you stop before the work is finished, call `lore_handoff` (or `lore handoff`) with what you did, what is next, and what to avoid.
 
 <!-- lore:end -->

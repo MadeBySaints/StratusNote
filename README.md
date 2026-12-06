@@ -6,6 +6,8 @@ A free dictation and notetaker desktop app for Windows, styled after [BoardHydra
 shortcut in any app, speak, and the cleaned text lands at your caret. The workspace keeps notes, meeting notes,
 summaries and action items. No account, no subscription, no telemetry.
 
+![The StratusNote workspace: notes and tags on the left, the editor in the middle, the tools panel on the right](docs/screenshots/workspace.png)
+
 ## What it does
 
 - **System-wide dictation** — a tray app with a global hotkey (default `Ctrl+Shift+Space`). Hold it to record, release
@@ -29,6 +31,20 @@ summaries and action items. No account, no subscription, no telemetry.
   silently.
 - **Free** — every feature is available to everyone. No limits, no card, no upsell. The only house ad is the
   BoardHydra card.
+
+## Screenshots
+
+Every tool change is staged. The tools panel previews the result as a word diff and waits for Apply, so nothing is
+written until you say so.
+
+![Tidy draft staged as a word diff with Apply and Discard](docs/screenshots/diff.png)
+
+Settings → Dictation holds the language, tone, clean-up and hold-to-talk switches and the shortcut list; dictionary,
+snippets and data backups live in the other tabs.
+
+![The settings modal on its Dictation tab](docs/screenshots/settings.png)
+
+![The landing page](docs/screenshots/landing.png)
 
 ## Run it
 
@@ -54,7 +70,8 @@ The portable executable is written to `release/StratusNote-0.2.0-portable.exe`. 
 run; notes, settings and models live in `%APPDATA%\StratusNote`.
 
 GitHub Actions builds the same portable exe on every push and pull request (artifact `StratusNote-windows-x64`); pushing
-a `v*` tag also attaches it to a GitHub Release.
+a `v*` tag also attaches it to a GitHub Release, using `release-notes/<tag>.md` as the release body when that tag has a
+notes file.
 
 Optional installer (Start Menu entry, uninstaller, optional startup shortcut). It installs per-user, so there is no
 administrator prompt:
